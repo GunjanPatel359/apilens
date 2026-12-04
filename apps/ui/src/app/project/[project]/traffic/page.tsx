@@ -112,6 +112,7 @@ export default async function TrafficPage({ params, searchParams }: { params: Pr
       context={context}
       project={project}
       view="traffic"
+      heading="Traffic"
       menu={
         <TrafficMenu
           project={project}

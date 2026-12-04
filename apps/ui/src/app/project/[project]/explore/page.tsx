@@ -57,7 +57,7 @@ export default async function ExplorePage({ params, searchParams }: { params: Pr
   if (appList.status === "fulfilled") apps = appList.value.apps ?? [];
 
   return (
-    <AppShell context={context} project={project} view="explore" menu={<ExploreMenu />}>
+    <AppShell context={context} project={project} view="explore" heading="Explore" menu={<ExploreMenu />}>
       <ExploreView
         project={project}
         apps={apps}

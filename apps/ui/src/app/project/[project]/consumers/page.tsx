@@ -129,6 +129,7 @@ export default async function ConsumersPage({ params, searchParams }: { params: 
       context={context}
       project={project}
       view="consumers"
+      heading="Consumers"
       menu={<ConsumersMenu project={project} query={q} environments={found.project.environments ?? []} groups={data.groupFacet} statuses={data.statuses} />}
     >
       <ConsumersView project={project} query={q} params={sp} data={data} now={Date.now()} environments={found.project.environments ?? []} />

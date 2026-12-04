@@ -45,6 +45,7 @@ export function AppShell({
   org: orgSlug,
   account = false,
   view,
+  heading,
   menu,
   trail,
   children,
@@ -54,6 +55,8 @@ export function AppShell({
   org?: string;
   account?: boolean;
   view: string;
+  /** The page's name, for a page that renders no PageHeader: becomes its h1. */
+  heading?: string;
   menu?: ReactNode;
   /** A detail page's breadcrumb after the project crumb (TopBar's `trail`). */
   trail?: Crumb[];
@@ -135,6 +138,9 @@ export function AppShell({
                 focusable child, so a keyboard had no way to scroll it (axe
                 scrollable-region-focusable). */}
             <main className="app-main" tabIndex={0}>
+              {/* Traffic, Explore and Consumers name the page only in the rail and the tab title,
+                  so their headings began at h2 and a screen reader never heard where it was. */}
+              {heading ? <h1 className="app-h1">{heading}</h1> : null}
               <CapabilitiesProvider capabilities={context.capabilities} project={account ? undefined : capsProject?.slug}>
                 {project ? <PausedBanner project={project.slug} /> : null}
                 {children}
